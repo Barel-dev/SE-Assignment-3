@@ -1,6 +1,12 @@
 public class FizzBuzz {
 
     public static String generate(int n) {
-        return "1";
+        String result = "1";
+
+        for (int i = 2; i <= n; i++) {
+            result += "," + i;
+        }
+
+        return result;
     }
 }
