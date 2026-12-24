@@ -14,4 +14,9 @@ public class FizzBuzzTest {
     void testTwo() {
     assertEquals("1,2", FizzBuzz.generate(2));
 }
+    // First multiple of 3
+    @Test
+    void testThree() {
+    assertEquals("1,2,Fizz", FizzBuzz.generate(3));
+}
 }
