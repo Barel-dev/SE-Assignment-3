@@ -8,4 +8,10 @@ public class FizzBuzzTest {
     void testOne() {
         assertEquals("1", FizzBuzz.generate(1));
     }
+
+    // Checks multiple numbers separated by a comma without spaces
+    @Test
+    void testTwo() {
+    assertEquals("1,2", FizzBuzz.generate(2));
+}
 }
