@@ -8,6 +8,8 @@ public class FizzBuzz {
 
             if (i % 3 == 0) {
                 result += "Fizz";
+            } else if (i % 5 == 0) {
+                result += "Buzz";
             } else {
                 result += i;
             }
