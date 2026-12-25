@@ -23,16 +23,26 @@ public class ProjectSystem {
         }
     }
 
+    private boolean isEmpty(String value) {
+        return value == null || value.isBlank();
+    }
+
     public int addProject(String name, String description,
-            int hours, String firstName,
-            String lastName, String email,
-            String phone, String organization) {
+                          int hours, String firstName,
+                          String lastName, String email,
+                          String phone, String organization) {
 
         if (currentUser == null) {
             return 0;
         }
 
         if (hours < 200 || hours > 300) {
+            return 0;
+        }
+
+        if (isEmpty(name) || isEmpty(description)
+                || isEmpty(firstName) || isEmpty(lastName)
+                || isEmpty(email) || isEmpty(phone)) {
             return 0;
         }
 
