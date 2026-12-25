@@ -10,6 +10,7 @@ public class ProjectSystem {
     private HashSet<String> users = new HashSet<>();
     private String currentUser;
     private int nextProjectCode = 1;
+    private LocalDate fixedDate;
 
     public void registerUser(String username) {
         users.add(username);
@@ -23,8 +24,22 @@ public class ProjectSystem {
         }
     }
 
+    public void setCurrentDate(LocalDate date) {
+        fixedDate = date;
+    }
+
     private boolean isEmpty(String value) {
         return value == null || value.isBlank();
+    }
+
+    private boolean nameExists(String name, int year) {
+        for (Project project : projects.values()) {
+            if (project.getName().equals(name)
+                    && project.getCreationDate().getYear() == year) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public int addProject(String name, String description,
@@ -32,11 +47,7 @@ public class ProjectSystem {
                           String lastName, String email,
                           String phone, String organization) {
 
-        if (currentUser == null) {
-            return 0;
-        }
-
-        if (hours < 200 || hours > 300) {
+        if (currentUser == null || hours < 200 || hours > 300) {
             return 0;
         }
 
@@ -46,11 +57,19 @@ public class ProjectSystem {
             return 0;
         }
 
+        LocalDate date = fixedDate == null ? LocalDate.now() : fixedDate;
+
+        name = name.strip();
+
+        if (nameExists(name, date.getYear())) {
+            return 0;
+        }
+
         int code = nextProjectCode++;
 
         Project project = new Project(code, name, description,
                 hours, firstName, lastName, email, phone,
-                organization, LocalDate.now());
+                organization, date);
 
         projects.put(code, project);
 
@@ -60,10 +79,16 @@ public class ProjectSystem {
     public String getProjectStatus(int code) {
         Project project = projects.get(code);
 
-        if (project == null) {
-            return null;
-        }
+        return project == null ? null : project.getStatus();
+    }
 
-        return project.getStatus();
+    public LocalDate getCreationDate(int code) {
+        Project project = projects.get(code);
+
+        return project == null ? null : project.getCreationDate();
+    }
+
+    public int getProjectCount() {
+        return projects.size();
     }
 }

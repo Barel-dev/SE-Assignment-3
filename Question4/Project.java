@@ -38,6 +38,14 @@ public class Project {
         return code;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public LocalDate getCreationDate() {
+        return creationDate;
+    }
+
     public String getStatus() {
         return status;
     }
